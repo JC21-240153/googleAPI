@@ -1,0 +1,217 @@
+@charset "UTF-8";
+
+/* 通販専用。色・書体・ページ幅は既存のstyle.cssから継承する。 */
+.mori-shop {
+    margin-top: clamp(28px, 4vw, 48px);
+}
+
+/* 写真と文章で構成する、コンパクトな導入。 */
+.mori-shop .mori-shop__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+    padding-bottom: clamp(28px, 4vw, 44px);
+    border-bottom: 1px solid var(--line);
+}
+
+.mori-shop .mori-shop__visual { margin: 0; min-width: 0; }
+.mori-shop .mori-shop__visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.85;
+    object-fit: cover;
+    object-position: center;
+    background: var(--soft);
+}
+.mori-shop .mori-shop__visual figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: .75rem;
+}
+.mori-shop .mori-shop__intro-copy { min-width: 0; }
+.mori-shop .mori-shop__eyebrow {
+    color: var(--accent-dark);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+.mori-shop .mori-shop__intro h2 {
+    margin-top: 12px;
+    font-family: var(--serif);
+    font-size: clamp(1.85rem, 3vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: .04em;
+}
+.mori-shop .mori-shop__lead {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.9;
+}
+.mori-shop .mori-shop__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 10px 18px;
+    border: 1px solid var(--accent-dark);
+    color: var(--accent-dark);
+    background: var(--surface);
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.mori-shop .mori-shop__link:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 4px;
+}
+@media (hover: hover) {
+    .mori-shop .mori-shop__link:hover {
+        background: var(--accent-dark);
+        color: var(--surface);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .mori-shop .mori-shop__link {
+        transition: background-color 160ms ease-out, color 160ms ease-out;
+    }
+}
+
+/* 商品一覧。共通CSSのmenu-* / shop-*クラスとは分離する。 */
+.mori-shop .mori-shop__products {
+    margin-top: clamp(32px, 5vw, 52px);
+    scroll-margin-top: 16px;
+}
+.mori-shop .mori-shop__products:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 8px;
+}
+.mori-shop .mori-shop__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.mori-shop .mori-shop__heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
+    font-weight: 400;
+    letter-spacing: .04em;
+}
+.mori-shop .mori-shop__heading p {
+    color: var(--muted);
+    font-size: .8rem;
+}
+.mori-shop .mori-shop__summary {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: .93rem;
+}
+.mori-shop .mori-shop__image-note {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: .78rem;
+}
+.mori-shop .mori-shop__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 24px;
+    margin-top: 24px;
+}
+.mori-shop .mori-shop__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.mori-shop .mori-shop__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--soft);
+}
+.mori-shop .mori-shop__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 18px 16px;
+}
+.mori-shop .mori-shop__body h3 {
+    min-height: 2.9em;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.mori-shop .mori-shop__amount {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+.mori-shop .mori-shop__description {
+    margin-top: 10px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: .89rem;
+    line-height: 1.8;
+}
+.mori-shop .mori-shop__price {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--accent-dark);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.mori-shop .mori-shop__price span { font-size: .76rem; }
+.mori-shop .mori-shop__price span:first-child {
+    margin-right: 6px;
+    color: var(--muted);
+    font-weight: 400;
+}
+.mori-shop .mori-shop__note {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border-left: 2px solid var(--line);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+    .mori-shop .mori-shop__intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+    .mori-shop .mori-shop__visual img { aspect-ratio: 2; }
+    .mori-shop .mori-shop__intro h2 { font-size: 2rem; }
+    .mori-shop .mori-shop__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+}
+@media (max-width: 600px) {
+    .mori-shop .mori-shop__visual img { aspect-ratio: 1.6; }
+    .mori-shop .mori-shop__intro h2 { font-size: 1.85rem; }
+    .mori-shop .mori-shop__lead br { display: none; }
+    .mori-shop .mori-shop__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+    .mori-shop .mori-shop__body { padding: 16px; }
+    .mori-shop .mori-shop__body h3 { min-height: 0; }
+}
